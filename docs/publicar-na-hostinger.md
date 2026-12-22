@@ -17,7 +17,8 @@ python tools/build.py
 ```
 
 Isso recria o `dist/` com HTML/CSS/JS minificados, URLs amigáveis e `?v=<hash>` nos
-arquivos (para o cache de 1 ano não servir versão velha). **Rode o build sempre que mudar
+arquivos (para o cache de 1 ano não servir versão velha). Imagens que nenhuma página usa ficam
+de fora (lista `NAO_PUBLICAR` em `tools/build.py`): o `dist/` tem cerca de 11 MB, tudo necessário. **Rode o build sempre que mudar
 qualquer arquivo-fonte** — senão o `dist/` fica desatualizado.
 
 ## 2. Enviar para a Hostinger
