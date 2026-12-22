@@ -63,7 +63,7 @@ Estes pontos não estão no código — precisam de informação ou ação do cl
 
 1. **FormSubmit:** ativar o serviço com o e-mail `contato@blasfenlubrificantes.com.br`
    (clicar no e-mail de confirmação do 1º envio) e, de preferência, gerar o endpoint com
-   código aleatório (`formsubmit.co/el/…`) para esconder o e-mail e cortar spam.
+   código aleatório para esconder o e-mail e cortar spam.
 2. **Google Analytics (GA4):** informar o Measurement ID (`G-XXXXXXX`) para ligar a medição.
 3. **Domínio + SSL** na Hostinger (passo 3 acima).
 4. **Revisão jurídica** da Política de Privacidade e dos Termos de Uso.
