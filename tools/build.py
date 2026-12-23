@@ -26,6 +26,21 @@ DIST = ROOT / 'dist'
 COPY = ['images', 'videos', '.htaccess', 'robots.txt', 'sitemap.xml', 'site.webmanifest', 'llms.txt']
 SKIP_DIRS = {'dist', 'tools', 'docs', 'lixo', '.vscode', '.git', 'blog'}  # blog retirado do site; lixo guarda o que saiu do site
 
+# Ficam no repositório, mas não vão para dist/: nenhuma página publicada usa (~10 MB a menos para subir).
+# Se uma página voltar a usar algum deles, tire da lista (o build para e avisa).
+NAO_PUBLICAR = {
+    'images/pexels-shvetsa-6291408.jpg',
+    'images/pexels-nc-farm-bureau-mark-2889193.jpg',
+    'images/industria-alimenticia-frango.png',
+    'images/industria-alimenticia-biscoitos.png',
+    'images/pasta-antigripante-parafuso.png',
+    'images/plastico.jpg',
+    'images/industria-alimenticia-frango.webp',
+    'images/industria-alimenticia-padaria.webp',
+    'images/nevoa-oleo-usinagem.webp',
+    'images/958fd54362b2403d9fa2a912851ef3d1.webp',
+}
+
 
 def clean_url(rel_path: str) -> str:
     """'produtos/index.html' -> '/produtos/', 'sobre.html' -> '/sobre'."""
@@ -63,7 +78,8 @@ def main():
     for name in COPY:
         src = ROOT / name
         if src.is_dir():
-            shutil.copytree(src, DIST / name)
+            shutil.copytree(src, DIST / name, ignore=lambda pasta, nomes: [
+                n for n in nomes if (Path(pasta) / n).relative_to(ROOT).as_posix() in NAO_PUBLICAR])
         elif src.exists():
             shutil.copy2(src, DIST / name)
 
@@ -96,6 +112,14 @@ def main():
         dest = DIST / rel_page
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(html, encoding='utf-8')
+
+    # Trava: nada publicado pode apontar para um arquivo que ficou de fora
+    textos = {f: f.read_text(encoding='utf-8') for f in DIST.rglob('*')
+              if f.is_file() and f.suffix in ('.html', '.css', '.js', '.xml', '.txt', '.webmanifest')}
+    usados = [f'{f.relative_to(DIST).as_posix()} usa {rel}' for rel in sorted(NAO_PUBLICAR)
+              for f, texto in textos.items() if os.path.basename(rel) in texto]
+    if usados:
+        sys.exit('ERRO: tire de NAO_PUBLICAR em tools/build.py (e rode de novo):\n  ' + '\n  '.join(usados))
 
     before = sum(f.stat().st_size for f in ROOT.rglob('*') if f.is_file() and f.suffix in ('.html', '.css', '.js') and not (set(f.relative_to(ROOT).parts) & SKIP_DIRS))
     after = sum(f.stat().st_size for f in DIST.rglob('*') if f.is_file() and f.suffix in ('.html', '.css', '.js'))
