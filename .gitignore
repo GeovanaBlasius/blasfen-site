@@ -2,3 +2,19 @@
 # ferramenta de desenvolvimento local, nao entra no repositorio.
 .agents/
 .claude/skills/design-taste-frontend
+
+# Pasta local com o que saiu do site (ver tools/mover-para-lixo.bat) - não vai para o repositório
+lixo/
+
+# Python (tools/build.py)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Sistema e editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
